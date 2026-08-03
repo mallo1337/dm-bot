@@ -173,5 +173,14 @@ def run_flask():
 
 # ---------- ГЛАВНЫЙ ЗАПУСК ----------
 if __name__ == "__main__":
-    threading.Thread(target=run_flask).start()
-    asyncio.run(run_bot())
+    import sys
+    
+    # Если передан аргумент --local, запускаем без Flask
+    if '--local' in sys.argv:
+        print("🚀 Локальный запуск без Flask")
+        asyncio.run(run_bot())
+    else:
+        # Для Render — Flask в фоновом потоке
+        print("🚀 Запуск с Flask для Render")
+        threading.Thread(target=run_flask).start()
+        asyncio.run(run_bot())
